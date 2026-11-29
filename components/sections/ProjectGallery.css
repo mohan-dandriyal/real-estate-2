@@ -8,3 +8,21 @@
   height: clamp(14rem, 36vw, 32rem);
   overflow: hidden;
 }
+
+.project-gallery-nav-button {
+  background-image: linear-gradient(#805008, #805008);
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+}
+
+.project-gallery-nav-button:enabled:is(:hover, :focus-visible) {
+  background-size: 100% 100%;
+  color: white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-gallery-nav-button {
+    transition: background-size 250ms ease-out, color 100ms 75ms;
+  }
+}

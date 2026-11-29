@@ -3,17 +3,12 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import {
   motion,
   useReducedMotion,
 } from "framer-motion";
-
-import {
-  ArrowLeft,
-  ArrowRight,
-} from "lucide-react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Keyboard, A11y } from "swiper/modules";
@@ -29,37 +24,22 @@ const gallery = galleryData;
 const canLoop = gallery.items.length >= 4;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const navigationButtonClass =
+  "project-gallery-nav-button flex h-11 w-11 items-center justify-center rounded-full border border-[#805008] text-[#805008] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805008] disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400";
 
 export default function ProjectGallery() {
   const swiperRef = useRef<SwiperType | null>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isBeginning, setIsBeginning] = useState(true);
-  const [isEnd, setIsEnd] = useState(false);
-  const activeItem = gallery.items[activeIndex];
+  const [isEnd, setIsEnd] = useState(true);
 
   const reduceMotion = useReducedMotion();
-
-  // ========================================
-  // UPDATE SWIPER STATE
-  // ========================================
 
   const updateSwiper = (swiper: SwiperType) => {
     setActiveIndex(swiper.realIndex);
     setIsBeginning(swiper.isBeginning);
     setIsEnd(swiper.isEnd);
-  };
-
-  // ========================================
-  // SLIDER NAVIGATION
-  // ========================================
-
-  const previousSlide = () => {
-    swiperRef.current?.slidePrev();
-  };
-
-  const nextSlide = () => {
-    swiperRef.current?.slideNext();
   };
 
   const goToSlide = (index: number) => {
@@ -130,12 +110,34 @@ export default function ProjectGallery() {
 
           {/* TITLE */}
 
-          <SectionTitle
-            id="gallery-title"
-            className="text-[#102139]"
-          >
-            {gallery.title}
-          </SectionTitle>
+          <div className="flex items-end justify-between gap-3">
+            <SectionTitle id="gallery-title" className="min-w-0 text-[#102139]">
+              {gallery.title}
+            </SectionTitle>
+
+            {gallery.items.length > 1 && (
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous gallery slide"
+                  disabled={!canLoop && isBeginning}
+                  onClick={() => swiperRef.current?.slidePrev()}
+                  className={navigationButtonClass}
+                >
+                  <ArrowLeft size={21} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next gallery slide"
+                  disabled={!canLoop && isEnd}
+                  onClick={() => swiperRef.current?.slideNext()}
+                  className={navigationButtonClass}
+                >
+                  <ArrowRight size={21} aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
         </motion.div>
 
         {/* ========================================
@@ -254,111 +256,6 @@ export default function ProjectGallery() {
               );
             })}
           </Swiper>
-        </div>
-
-        {/* ========================================
-            SLIDER BOTTOM CONTROLS
-        ======================================== */}
-
-        <div
-          className="
-            mt-4 grid grid-rows-[minmax(0,1fr)_auto] items-center gap-4 rounded border border-[#e8ded0]
-            h-56 sm:h-48 lg:h-40
-            bg-[#fffdfa] p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto_auto]
-            lg:grid-rows-1
-          "
-        >
-          {activeItem && (
-            <div className="flex h-full min-w-0 flex-col items-start">
-              <div className="min-h-0 w-full overflow-y-auto wrap-anywhere" tabIndex={0}>
-                <h3 className="font-display text-2xl font-semibold">{activeItem.title}</h3>
-                <p className="mt-1 max-w-xl text-sm leading-relaxed text-[#50463d]">{activeItem.description}</p>
-              </div>
-              <Link href={activeItem.button.href} className="brand-button mt-2 inline-flex min-h-11 shrink-0 items-center gap-2 rounded px-2 text-sm font-semibold text-[#805008] hover:bg-[#f2e8da]">
-                {activeItem.button.label}
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          )}
-
-          {/* CUSTOM PAGINATION */}
-
-          <div
-            className="
-              hidden items-center gap-2 lg:flex
-            "
-          >
-            {gallery.items.map((item, index) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={activeIndex === index}
-                onClick={() => goToSlide(index)}
-                className="flex h-8 items-center"
-              >
-                <span
-                  className={`
-                    block h-[3px] rounded-full
-                    transition-all duration-500
-                    ${
-                      activeIndex === index
-                        ? "w-10 bg-[#805008]"
-                        : "w-5 bg-[#102139]/20 hover:bg-[#805008]/50"
-                    }
-                  `}
-                />
-              </button>
-            ))}
-          </div>
-
-          {/* NAVIGATION BUTTONS */}
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={previousSlide}
-              disabled={!canLoop && isBeginning}
-              aria-label="Previous slide"
-              className="
-                flex h-11 w-11 items-center
-                justify-center rounded-full
-                border border-[#805008]
-                text-[#805008]
-                transition-all duration-300
-                hover:bg-[#805008]
-                hover:text-white
-                disabled:cursor-not-allowed
-                disabled:border-gray-300
-                disabled:bg-transparent
-                disabled:text-gray-300
-              "
-            >
-              <ArrowLeft size={21} />
-            </button>
-
-            <button
-              type="button"
-              onClick={nextSlide}
-              disabled={!canLoop && isEnd}
-              aria-label="Next slide"
-              className="
-                flex h-11 w-11 items-center
-                justify-center rounded-full
-                border border-[#805008]
-                text-[#805008]
-                transition-all duration-300
-                hover:bg-[#805008]
-                hover:text-white
-                disabled:cursor-not-allowed
-                disabled:border-gray-300
-                disabled:bg-transparent
-                disabled:text-gray-300
-              "
-            >
-              <ArrowRight size={21} />
-            </button>
-          </div>
         </div>
       </div>
     </section>

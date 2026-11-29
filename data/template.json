@@ -3,14 +3,14 @@
         "brand": {
             "name": "PrimeEstate",
             "tagline": "Realty",
-            "logo": "/main logo/logo.png",
+            "logo": "/main logo/logo.webp",
             "logoWidth": 2172,
             "logoHeight": 724,
             "href": "#home"
         },
         "Footer": {
             "logo": {
-                "image": "/main logo/logo.png",
+                "image": "/main logo/logo.webp",
                 "alt": "PrimeEstate"
             },
             "description": "Discover exceptional homes designed for modern living and lasting comfort.",
@@ -271,7 +271,7 @@
                                         "Modular Kitchen",
                                         "Balcony with View"
                                     ],
-                                    "image": "/other/floor-plan-2-bhk.svg",
+                                    "image": "/other/floor-2.webp",
                                     "alt": "Illustrative floor plan for the 2 BHK apartment"
                                 },
                                 {
@@ -287,7 +287,7 @@
                                         "Private Balconies",
                                         "Utility Area"
                                     ],
-                                    "image": "/other/floor-plan-3-bhk.svg",
+                                    "image": "/other/floor-3.webp",
                                     "alt": "Illustrative floor plan for the 3 BHK apartment"
                                 },
                                 {
@@ -304,7 +304,7 @@
                                         "Dedicated Utility Area",
                                         "Walk-in Wardrobe"
                                     ],
-                                    "image": "/other/floor-plan-4-bhk.svg",
+                                    "image": "/other/floor-4.webp",
                                     "alt": "Illustrative floor plan for the 4 BHK apartment"
                                 }
                             ]
